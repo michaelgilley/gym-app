@@ -12,7 +12,7 @@ import { test, expect } from './fixtures';
 // Same order as the on-page list: program order, Day A → D.
 const PROGRESS_EXERCISES = [
   'Barbell bench press',
-  'Barbell back squat',
+  'Hack squat',
   'Leg press',
   'Chest-supported row',
   'Romanian deadlift',
@@ -69,17 +69,17 @@ test.describe('Progress card', () => {
   });
 
   test('tapping a row opens the expanded chart modal', async ({ freshPage }) => {
-    await seedHistory(freshPage, 'Barbell back squat', [
+    await seedHistory(freshPage, 'Hack squat', [
       { date: '2026-04-01', weight: 185 },
       { date: '2026-04-08', weight: 195 },
       { date: '2026-04-15', weight: 205 },
     ]);
 
-    await freshPage.locator('.progress-row[data-exercise="Barbell back squat"]').click();
+    await freshPage.locator('.progress-row[data-exercise="Hack squat"]').click();
 
     const modal = freshPage.locator('#historyModal');
     await expect(modal).toHaveClass(/open/);
-    await expect(freshPage.locator('#historyModalTitle')).toHaveText('Barbell back squat');
+    await expect(freshPage.locator('#historyModalTitle')).toHaveText('Hack squat');
     // Expanded chart SVG with multiple data points.
     await expect(modal.locator('svg.progress-chart')).toHaveCount(1);
     await expect(modal.locator('svg.progress-chart circle')).toHaveCount(3);

@@ -2198,17 +2198,17 @@
                             <td class="weight-input-cell"></td>
                         </tr>
                         <tr>
-                            <td class="exercise-name">Empty bar squat</td>
+                            <td class="exercise-name">Empty sled hack squat</td>
                             <td class="sets-reps">1 x 8</td>
                             <td class="weight-input-cell"></td>
                         </tr>
                         <tr>
-                            <td class="exercise-name">~50% working weight squat</td>
+                            <td class="exercise-name">~50% working weight hack squat</td>
                             <td class="sets-reps">1 x 5</td>
                             <td class="weight-input-cell"></td>
                         </tr>
                         <tr>
-                            <td class="exercise-name">~75% working weight squat</td>
+                            <td class="exercise-name">~75% working weight hack squat</td>
                             <td class="sets-reps">1 x 3</td>
                             <td class="weight-input-cell"></td>
                         </tr>
@@ -2219,11 +2219,11 @@
                     <div class="section-title" style="font-size: 14px; border: none; padding: 0; margin: 15px 0 10px 0;">Main lift (heavy)</div>
                     <table class="workout-table">
                         <tr>
-                            <td class="exercise-name">Barbell back squat</td>
-                            <td class="sets-reps">4 x 5</td>
+                            <td class="exercise-name">Hack squat</td>
+                            <td class="sets-reps">4 x 6-10</td>
                             <td class="rest-time">2-3 min rest</td>
                             <td class="weight-input-cell">
-                                <input type="number" inputmode="decimal" step="any" class="weight-input" data-exercise="Barbell back squat" data-barbell="true" placeholder="lbs">
+                                <input type="number" inputmode="decimal" step="any" class="weight-input" data-exercise="Hack squat" data-barbell="true" placeholder="lbs">
                             </td>
                         </tr>
                     </table>
@@ -2394,11 +2394,11 @@
                             </td>
                         </tr>
                         <tr>
-                            <td class="exercise-name">Dumbbell curl</td>
+                            <td class="exercise-name">Concentration curl</td>
                             <td class="sets-reps">3 x 10-12</td>
                             <td class="rest-time">60s</td>
                             <td class="weight-input-cell">
-                                <input type="number" inputmode="decimal" step="any" class="weight-input" data-exercise="Dumbbell curl" placeholder="lbs">
+                                <input type="number" inputmode="decimal" step="any" class="weight-input" data-exercise="Concentration curl" placeholder="lbs">
                             </td>
                         </tr>
                         <tr>
@@ -2653,11 +2653,11 @@
                             </td>
                         </tr>
                         <tr>
-                            <td class="exercise-name">Hammer curl</td>
+                            <td class="exercise-name">Incline dumbbell curl</td>
                             <td class="sets-reps">3 x 12-15</td>
                             <td class="rest-time">60s</td>
                             <td class="weight-input-cell">
-                                <input type="number" inputmode="decimal" step="any" class="weight-input" data-exercise="Hammer curl" placeholder="lbs">
+                                <input type="number" inputmode="decimal" step="any" class="weight-input" data-exercise="Incline dumbbell curl" placeholder="lbs">
                             </td>
                         </tr>
                     </table>
@@ -2784,7 +2784,7 @@
 
     <footer style="text-align:center; padding: 20px calc(20px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left)); color: var(--text-secondary); font-size: 12px; font-family: monospace;">
         <img src="./icon-512.png" alt="Gym" style="width: 32px; height: 32px; opacity: 0.5; margin-bottom: 10px;"><br>
-        2026-09-23
+        2026-12-08
 
     </footer>
 
@@ -2912,6 +2912,38 @@
                         .reverse();
                     resolve(results);
                 };
+            });
+        }
+
+        // Renamed exercises. History is keyed by the data-exercise string, so
+        // records logged under an old name move to the new one. Runs on boot
+        // and after import (old backups still carry old names). An entry that
+        // already exists under the new name on the same date wins.
+        const EXERCISE_RENAMES = {
+            'Barbell back squat': 'Hack squat',
+            'Dumbbell curl': 'Concentration curl',
+        };
+
+        function migrateRenamedExercises() {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction([STORE_NAME], 'readwrite');
+                const store = transaction.objectStore(STORE_NAME);
+                const request = store.getAll();
+                request.onsuccess = () => {
+                    const ids = new Set(request.result.map(r => r.id));
+                    for (const record of request.result) {
+                        const exercise = EXERCISE_RENAMES[record.exercise];
+                        if (!exercise) continue;
+                        const id = `${record.date}_${exercise}`;
+                        if (!ids.has(id)) {
+                            store.put({ ...record, id, exercise });
+                            ids.add(id);
+                        }
+                        store.delete(record.id);
+                    }
+                };
+                transaction.oncomplete = () => resolve();
+                transaction.onerror = () => reject(transaction.error);
             });
         }
 
@@ -3074,7 +3106,7 @@
         // they're deliberately off the menu.
         const PLATE_CONFIG = {
             'Barbell bench press': { base: 45,  baseLabel: 'bar',  plates: [45, 25, 10, 5, 2.5] },
-            'Barbell back squat':  { base: 45,  baseLabel: 'bar',  plates: [45, 25, 10, 5, 2.5] },
+            'Hack squat':          { base: 125, baseLabel: 'sled',  plates: [45, 25, 10, 5, 2.5] },
             'Barbell row':         { base: 45,  baseLabel: 'bar',  plates: [45, 25, 10, 5, 2.5] },
             'Romanian deadlift':   { base: 45,  baseLabel: 'bar',  plates: [45, 25, 10, 5, 2.5] },
             'Leg press':           { base: 118, baseLabel: 'sled',  plates: [45, 25, 10, 5, 2.5] },
@@ -3450,7 +3482,7 @@
         // Day A → B → C → D (Day E has no barbell main lift)
         const PROGRESS_EXERCISES = [
             'Barbell bench press',   // Day A main lift
-            'Barbell back squat',    // Day B main lift
+            'Hack squat',            // Day B main lift
             'Leg press',             // Day D secondary
             'Chest-supported row',   // Day C main lift
             'Romanian deadlift',     // Day D main lift
@@ -4157,6 +4189,7 @@
                     }
 
                     transaction.oncomplete = async () => {
+                        await migrateRenamedExercises();
                         showToast(`Imported ${records.length} records`);
                         const day = document.body.getAttribute('data-active-day');
                         await loadWeights(day, document.getElementById('dateInput').value);
@@ -4212,6 +4245,7 @@
         // Initialize app
         async function init() {
             await initDB();
+            await migrateRenamedExercises();
 
             // Inject plate calculator under each barbell input
             initPlatePanels();

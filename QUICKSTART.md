@@ -81,7 +81,7 @@ gym-app/
 ```
 2026-04-10_Barbell bench press → 225
 2026-04-10_Incline dumbbell press → 85
-2026-04-09_Barbell back squat → 315
+2026-04-09_Hack squat → 395
 ```
 
 ## Troubleshooting

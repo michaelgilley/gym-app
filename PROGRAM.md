@@ -1,6 +1,6 @@
 # Current program (source of truth)
 
-Last updated: 2026-08-28
+Last updated: 2026-12-08
 
 5-day split, strength-focused with hypertrophy support. Each major muscle trained ~2x/week on **different** days: one heavier low-rep exposure + one lighter/variation higher-rep exposure. This file is the canonical spec; the `index.html` day tables must match it.
 
@@ -22,7 +22,7 @@ quads (heavy), hams (moderate), calves
 
 | Order | Exercise | Sets x Reps | Intensity | Rest |
 |---|---|---|---|---|
-| 1 | Barbell back squat | 4 x 5 | Main (heavy) | 2-3 min |
+| 1 | Hack squat | 4 x 6-10 | Main (heavy) | 2-3 min |
 | 2 | Leg curl machine | 3 x 10-12 | Secondary | 90s |
 | 3 | Leg extension machine | 3 x 12-15 | Accessory | 60s |
 | 4 | Standing calf raise | 3 x 12-15 | Accessory | 60s |
@@ -35,7 +35,7 @@ back (heavy), chest (moderate), biceps, rear delts
 | 1 | Chest-supported row | 4 x 5-6 | Main (heavy) | 2-3 min |
 | 2 | Incline dumbbell press | 4 x 8-10 | Secondary | 90s |
 | 3 | Cable seated row | 3 x 10-12 | Accessory | 90s |
-| 4 | Dumbbell curl | 3 x 10-12 | Accessory | 60s |
+| 4 | Concentration curl | 3 x 10-12 | Accessory | 60s |
 | 5 | Face pull (cable) | 2 x 15 | Accessory | 60s |
 
 ## Day D — Lower (Hinge / Posterior emphasis) · Thu
@@ -54,7 +54,7 @@ chest, biceps, triceps, side delts, traps, carries
 | Order | Exercise | Sets x Reps | Intensity | Rest |
 |---|---|---|---|---|
 | 1 | EZ bar curl | 4 x 6-8 | Main (biceps) | 90s |
-| 2 | Hammer curl | 3 x 12-15 | Accessory | 60s |
+| 2 | Incline dumbbell curl | 3 x 12-15 | Accessory | 60s |
 | 3 | Overhead tricep extension | 3 x 8-10 | Secondary | 60s |
 | 4 | Cable fly (mid, arms out) | 3 x 10-12 | Accessory (chest) | 60-90s |
 | 5 | Cable lateral raise | 3 x 12-15 | Accessory | 60s |
@@ -69,10 +69,10 @@ chest, biceps, triceps, side delts, traps, carries
 | Back | Chest-supported row (C) | Lat pulldown (A) |
 | Shoulders | OHP (A) | Lateral raise (E) |
 | Rear delts | Rear delt fly (A) | Face pull (C) |
-| Quads | Squat (B) | Leg press (D) |
+| Quads | Hack squat (B) | Leg press (D) |
 | Hams | RDL (D) | Leg curl (B) |
-| Glutes | Squat (B) | RDL + hip thrust (D) |
-| Biceps | EZ curl (E) | DB curl (C) |
+| Glutes | Hip thrust (D) | Hack squat (B) + RDL + leg press (D) |
+| Biceps | EZ curl (E) | Concentration curl (C) |
 | Triceps | Overhead ext (E) | Pushdown (A) |
 | Traps | — | Chest-supported shrug (E), 1x/wk |
 
@@ -80,6 +80,7 @@ chest, biceps, triceps, side delts, traps, carries
 
 * RIR: mains 1-2, secondary 2-4, accessories 1-3.
 * Mains: double progression. Start at current working weight; when all sets hit the top of the range at 1-2 RIR, add 5 lb (upper) / 10 lb (lower) next session.
+* Hack squat: once all 4 sets hit 10 reps, add 10 lb (5/side). If 10 lb drops the first set below 6, add 5 lb (2.5/side) instead. Go as deep as the hips stay on the pad.
 * Secondary: add weight when 3 sets clear the top rep at >=2 RIR.
 * Accessories: push reps to the top of the range first, then the smallest load increment; stay controlled.
 * Volume note: chest sits at 11 direct sets/wk across three days (bench A, incline DB C, cable fly E). Side delts sit at 6; if shoulder width stalls and matters, add 2-3 sets there. No deload scheme is built in.

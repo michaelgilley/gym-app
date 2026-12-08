@@ -292,9 +292,9 @@ test.describe('Plate +buttons placeholder fallback', () => {
     await expect(input).toHaveValue('45');
   });
 
-  test('squat-cage lifts no longer offer a +55 button (45 is the heaviest plate)', async ({ freshPage }) => {
+  test('squat-cage and sled lifts never offer a +55 button (45 is the heaviest plate)', async ({ freshPage }) => {
     for (const [day, exercise] of [
-      ['B', 'Barbell back squat'],
+      ['B', 'Hack squat'],
       ['D', 'Romanian deadlift'],
     ] as const) {
       await freshPage.evaluate(async (d) => {
@@ -312,7 +312,7 @@ test.describe('Plate +buttons placeholder fallback', () => {
     }
   });
 
-  test('a 135/side load breaks down into 45s, not 55s', async ({ freshPage }) => {
+  test('a 135/side hack squat load breaks down into 45s on top of the 125 sled', async ({ freshPage }) => {
     await freshPage.evaluate(async () => {
       (window as any).switchTab('B');
       document.body.setAttribute('data-active-day', 'B');
@@ -320,12 +320,31 @@ test.describe('Plate +buttons placeholder fallback', () => {
     });
 
     const input = freshPage.locator(
-      '.tab-content[data-day="B"] input[data-exercise="Barbell back squat"]'
+      '.tab-content[data-day="B"] input[data-exercise="Hack squat"]'
     );
-    await input.fill('315'); // 45 bar + 135/side
+    await input.fill('395'); // 125 sled + 135/side
 
     const panel = input.locator('xpath=ancestor::tr[1]/following-sibling::tr[1]');
     await expect(panel.locator('.plate-pill', { hasText: '55' })).toHaveCount(0);
     await expect(panel.locator('.plate-pill', { hasText: '45' })).toHaveCount(3);
+  });
+
+  test('hack squat +25 with no value and no history starts from the 125 sled', async ({ freshPage }) => {
+    await freshPage.evaluate(async () => {
+      (window as any).switchTab('B');
+      document.body.setAttribute('data-active-day', 'B');
+      await (window as any).loadWeights('B', '2026-04-30');
+    });
+
+    const input = freshPage.locator(
+      '.tab-content[data-day="B"] input[data-exercise="Hack squat"]'
+    );
+    await expect(input).toHaveValue('');
+
+    const panel = input.locator('xpath=ancestor::tr[1]/following-sibling::tr[1]');
+    await panel.locator('.plate-btn', { hasText: '+25' }).click();
+
+    // 125 (sled) + (25 * 2) = 175
+    await expect(input).toHaveValue('175');
   });
 });
