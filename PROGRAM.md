@@ -11,7 +11,7 @@ chest (heavy), shoulders, back (moderate), triceps, rear delts
 
 | Order | Exercise | Sets x Reps | Intensity | Rest |
 |---|---|---|---|---|
-| 1 | Barbell bench press | 4 x 5 | Main (heavy) | 2-3 min |
+| 1 | Barbell bench press | 4 x 5-6 | Main (heavy) | 2-3 min |
 | 2 | Overhead dumbbell press | 3 x 8-10 | Secondary | 90s |
 | 3 | Lat pulldown | 3 x 8-10 | Secondary | 90s |
 | 4 | Tricep cable pushdown | 3 x 10-12 | Accessory | 60s |
@@ -81,6 +81,6 @@ chest, biceps, triceps, side delts, traps, carries
 * RIR: mains 1-2, secondary 2-4, accessories 1-3.
 * Mains: double progression. Start at current working weight; when all sets hit the top of the range at 1-2 RIR, add 5 lb (upper) / 10 lb (lower) next session.
 * Hack squat: once all 4 sets hit 10 reps, add 10 lb (5/side). If 10 lb drops the first set below 6, add 5 lb (2.5/side) instead. Go as deep as the hips stay on the pad.
-* Secondary: add weight when 3 sets clear the top rep at >=2 RIR.
+* Secondary: add weight when all sets clear the top rep at >=2 RIR.
 * Accessories: push reps to the top of the range first, then the smallest load increment; stay controlled.
 * Volume note: chest sits at 11 direct sets/wk across three days (bench A, incline DB C, cable fly E). Side delts sit at 6; if shoulder width stalls and matters, add 2-3 sets there. No deload scheme is built in.
